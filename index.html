@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05080a" />
+    <meta name="description" content="用整台 MacBook 驾驶战斗机，在无限体素世界中进行多人空战。" />
+    <title>LID//COMBAT — Multiplayer Voxel Dogfight</title>
+  </head>
+  <body>
+    <canvas id="flight-canvas" aria-label="惯性世界 3D 飞行场景"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="shockwave" id="shockwave" aria-hidden="true"></div>
+    <div class="damage-flash" id="damage-flash" aria-hidden="true"></div>
+    <div class="weapon-flash" id="weapon-flash" aria-hidden="true"></div>
+    <div class="hit-marker" id="hit-marker" aria-hidden="true"></div>
+    <div class="combat-callout" id="combat-callout" aria-live="polite">
+      <span id="combat-kicker">HIT CONFIRMED</span>
+      <strong id="combat-label">−08 HULL</strong>
+    </div>
+
+    <main class="hud">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand">LID<span>//</span>COMBAT</div>
+          <p>MULTIPLAYER VOXEL DOGFIGHT</p>
+        </div>
+
+        <section class="telemetry" aria-label="飞行遥测">
+          <div><span>MACH</span><strong id="mach-value">0.00</strong></div>
+          <i></i>
+          <div><span>SPEED</span><strong><b id="speed-value">000</b><small> KT</small></strong></div>
+          <i></i>
+          <div><span>ALT</span><strong><b id="altitude-value">1,280</b><small> M</small></strong></div>
+          <i></i>
+          <div><span>HDG</span><strong id="heading-value">000°</strong></div>
+        </section>
+
+        <div class="sensor-state" id="sensor-state">
+          <i></i>
+          <div><strong id="sensor-label">正在连接本机姿态</strong><span id="sensor-detail">LOCAL BRIDGE</span></div>
+        </div>
+      </header>
+
+      <section class="game-stats" aria-label="飞行挑战成绩">
+        <div><span>KILLS</span><strong id="score-value">00</strong></div>
+        <i></i>
+        <div><span>HULL</span><strong id="combo-value">100</strong></div>
+        <i></i>
+        <div><span>PILOTS</span><strong id="best-value">01</strong></div>
+      </section>
+
+      <section class="hull-meter" aria-label="机体血量">
+        <span>HULL INTEGRITY</span>
+        <div><i id="hull-fill"></i></div>
+        <strong id="hull-readout">100%</strong>
+      </section>
+
+      <section class="attitude-panel" aria-label="机身姿态">
+        <div class="panel-kicker">BODY ATTITUDE</div>
+        <div><span>ROLL</span><strong id="roll-value">+000.0°</strong></div>
+        <div><span>PITCH</span><strong id="pitch-value">+000.0°</strong></div>
+        <div><span>YAW</span><strong id="yaw-value">+000.0°</strong></div>
+        <p>压低机翼转弯<br />前后倾斜升降</p>
+      </section>
+
+      <section class="throttle-panel" aria-label="屏幕角度与推力">
+        <div class="panel-kicker">LID / THRUST</div>
+        <div class="throttle-scale">
+          <div class="throttle-fill" id="throttle-fill"></div>
+          <i class="mark m100">100</i><i class="mark m50">50</i><i class="mark m0">0</i>
+        </div>
+        <strong id="lid-value">—°</strong>
+        <span id="power-label">MIL POWER</span>
+      </section>
+
+      <section class="flight-lock" aria-label="屏幕锁定状态">
+        <i></i>
+        <span>LIVE BATTLE</span>
+        <strong id="battle-status">正在加入空战服务器</strong>
+      </section>
+
+      <div class="reticle" aria-hidden="true">
+        <i class="wing left"></i><b></b><i class="wing right"></i>
+        <span class="velocity-vector"></span>
+      </div>
+
+      <div class="target-info">
+        <span>LOCKED TARGET</span>
+        <strong id="target-distance">SEARCHING</strong>
+        <div class="target-hp" aria-hidden="true"><i id="target-hp-fill"></i></div>
+      </div>
+
+      <div class="course-pointer" id="course-pointer" aria-hidden="true"><i></i><span>TARGET</span></div>
+
+      <nav class="actions" aria-label="飞行设置">
+        <button type="button" id="fire-button" class="fire-button">机关枪 · 按住 Space</button>
+        <button type="button" id="missile-button">导弹 · X</button>
+        <button type="button" id="invite-button">联机地址</button>
+        <button type="button" id="roll-direction-button">翻转左右</button>
+        <button type="button" id="pitch-direction-button">翻转前后</button>
+        <button type="button" id="heading-button">姿态归零 · R</button>
+        <button type="button" id="fullscreen-button">全屏</button>
+      </nav>
+
+      <footer class="concept-note">
+        <span>DOGFIGHT</span>
+        <p>按住空格持续机炮射击，X 发射追踪导弹；Mac 姿态驾驶，朋友连接同一主机即可加入战局。</p>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
